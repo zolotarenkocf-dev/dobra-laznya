@@ -58,6 +58,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A46A;outline-offset:4p
 .dl-facts li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:#B9B2A5}
 .dl-facts svg{flex:none;margin-top:1px}
 .dl-facts b{font-weight:500;color:#EFE6D8}
+video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none;opacity:0 !important}
+#hero-video,.dl-hero video{pointer-events:none}
 .dl-uline{position:relative;display:inline-block;padding-bottom:4px}
 .dl-uline::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:#C9A46A;transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease}
 .dl-card:hover .dl-uline::after,.dl-uline:hover::after{transform:scaleX(1)}
@@ -117,7 +119,7 @@ html{scroll-behavior:smooth}
 <div style="font-family: Manrope, system-ui, sans-serif; color: #EFE6D8; background: #141C18; width: 100%">
 
 <section class="dl-hero" style="position: relative; min-height: 820px; display: flex; flex-direction: column; overflow: hidden">
-<video id="hero-video" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #2E3934"></video>
+<video id="hero-video" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" preload="auto" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #2E3934"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,20,17,0.55) 0%, rgba(14,20,17,0.15) 40%, rgba(14,20,17,0.85) 100%)"></div>
 
 <header class="dl-header" style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">

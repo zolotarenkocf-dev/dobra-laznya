@@ -3,9 +3,18 @@ document.addEventListener('DOMContentLoaded', function () {
 const v = document.getElementById('hero-video');
   if (v) {
     v.muted = true;
+    v.defaultMuted = true;
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
-    try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+    v.setAttribute('webkit-playsinline', '');
+    v.controls = false;
+    const tryPlay = () => { try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} };
+    state.kickVideo = () => { if (v.paused) tryPlay(); };
+    ['touchstart', 'click', 'scroll', 'keydown'].forEach((ev) => document.addEventListener(ev, state.kickVideo, { passive: true, capture: true }));
+    document.addEventListener('visibilitychange', state.kickVideo);
+    v.addEventListener('canplay', state.kickVideo);
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
+    tryPlay();
   }
   const decks = document.querySelectorAll('.dl-deck');
   const calmDeck = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
