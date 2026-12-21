@@ -7,6 +7,27 @@ const v = document.getElementById('hero-video');
     v.setAttribute('playsinline', '');
     try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
   }
+  const decks = document.querySelectorAll('.dl-deck');
+  const calmDeck = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stepDeck = (d) => {
+    d.querySelectorAll('img').forEach((im) => {
+      const c = ['dl-p0','dl-p1','dl-p2','dl-p3'].findIndex((k) => im.classList.contains(k));
+      im.classList.remove('dl-p' + c);
+      im.classList.add('dl-p' + ((c + 3) % 4));
+    });
+  };
+  state.deckHandlers = [];
+  decks.forEach((d) => {
+    const onClick = () => stepDeck(d);
+    const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stepDeck(d); } };
+    const onEnter = () => { d._hover = true; };
+    const onOut = () => { d._hover = false; };
+    d.addEventListener('click', onClick); d.addEventListener('keydown', onKey);
+    d.addEventListener('mouseenter', onEnter); d.addEventListener('mouseleave', onOut);
+    state.deckHandlers.push([d, onClick, onKey, onEnter, onOut]);
+  });
+  state.deckTimers = [];
+  if (!calmDeck) decks.forEach((d, i) => { state.deckTimers.push(setTimeout(() => { state.deckTimers.push(setInterval(() => { if (!d._hover) stepDeck(d); }, 3200)); }, i * 1600)); });
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     const vh = () => window.innerHeight || document.documentElement.clientHeight || 800;
